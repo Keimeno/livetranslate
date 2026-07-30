@@ -1,0 +1,323 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --ink: #f7f5ee;
+  --muted-ink: #b9c9c5;
+  --pine: #0f2929;
+  --deep-pine: #07191a;
+  --coral: #ff7757;
+  --aqua: #8ee5d3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--deep-pine);
+}
+
+.caption-screen {
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(142, 229, 211, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 119, 87, 0.08),
+      transparent 28%
+    ),
+    var(--deep-pine);
+  color: var(--ink);
+}
+
+.language-panel {
+  --panel-block-padding: clamp(1rem, 2vw, 2rem);
+  --panel-inline-padding: clamp(2rem, 7vw, 9rem);
+  --caption-label-clearance: clamp(2rem, 3vw, 2.75rem);
+  position: relative;
+  min-height: 0;
+  padding: var(--panel-block-padding) var(--panel-inline-padding);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.language-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 16%,
+    black 84%,
+    transparent
+  );
+}
+
+.german-panel {
+  background: var(--pine);
+}
+
+.english-panel {
+  background: #0d272a;
+}
+
+.portuguese-panel {
+  background: #102f30;
+}
+
+.language-panel:first-of-type {
+  border-bottom: 2px solid rgba(142, 229, 211, 0.45);
+}
+
+.language-label {
+  position: absolute;
+  top: var(--panel-block-padding);
+  left: var(--panel-inline-padding);
+  z-index: 1;
+  margin: 0;
+  color: var(--aqua);
+  font-family: "DM Mono", monospace;
+  font-size: clamp(0.68rem, 0.9vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.caption-stack {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--panel-block-padding) + var(--caption-label-clearance));
+  right: var(--panel-inline-padding);
+  bottom: var(--panel-block-padding);
+  left: var(--panel-inline-padding);
+  width: auto;
+  height: auto;
+  overflow: hidden;
+}
+
+.caption-track {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.caption-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: "Archivo Narrow", Impact, sans-serif;
+  font-size: clamp(2rem, 4.25vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  will-change: transform, opacity;
+  transition: opacity 100ms linear;
+  animation: caption-drift 12.5s linear both;
+}
+
+@keyframes caption-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, calc(-1 * var(--caption-travel)), 0);
+  }
+}
+
+.caption-measure {
+  position: absolute;
+  visibility: hidden;
+  font-family: "Archivo Narrow", Impact, sans-serif;
+  font-size: clamp(2rem, 4.25vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.03;
+  white-space: nowrap;
+}
+
+.caption-line.is-newest {
+  color: var(--ink);
+}
+
+.caption-line.is-settled {
+  color: #d7e2de;
+}
+
+.caption-text {
+  display: inline-block;
+}
+
+.caption-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.14em);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.caption-char.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caption-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.control-toggle {
+  position: fixed;
+  z-index: 4;
+  top: 1rem;
+  right: 1rem;
+  border: 1px solid rgba(247, 245, 238, 0.48);
+  border-radius: 3px;
+  padding: 0.56rem 0.72rem;
+  background: rgba(7, 25, 26, 0.82);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.controls {
+  position: fixed;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(21rem, calc(100vw - 2rem));
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid rgba(142, 229, 211, 0.45);
+  border-radius: 5px;
+  background: rgba(7, 25, 26, 0.92);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.24);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(14px);
+}
+
+.control-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--aqua);
+  text-transform: uppercase;
+}
+
+.live-indicator {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #81918e;
+}
+
+.live-indicator.is-active {
+  background: var(--coral);
+  box-shadow: 0 0 0 0.2rem rgba(255, 119, 87, 0.17);
+}
+
+.controls label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted-ink);
+}
+
+.controls select,
+.controls button:not(.control-toggle) {
+  min-height: 2.5rem;
+  border: 1px solid rgba(247, 245, 238, 0.38);
+  border-radius: 3px;
+  padding: 0.55rem 0.65rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.controls select {
+  appearance: auto;
+}
+
+.listen-button {
+  border-color: var(--coral) !important;
+  background: var(--coral) !important;
+  color: #21120f !important;
+  font-weight: 700;
+}
+
+.demo-button:hover,
+.control-toggle:hover {
+  border-color: var(--aqua);
+  color: var(--aqua);
+}
+
+.controls-footnote {
+  margin: 0;
+  color: var(--muted-ink);
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .caption-screen {
+    height: 100dvh;
+  }
+
+  .language-panel {
+    padding-inline: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .language-label {
+    left: 1.25rem;
+  }
+
+  .caption-stack {
+    height: 100%;
+  }
+}
